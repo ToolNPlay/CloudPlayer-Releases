@@ -17,9 +17,16 @@ Public TV app releases for **CloudPlay** (Android TV / Google TV and Samsung TV 
 ---
 
 ## How to Install on Samsung TV (Tizen 5.0+)
-Samsung TVs only install `.wgt` packages signed with that TV's **DUID** (the `.zip` does not auto-execute):
-1. On your Samsung TV, open **Apps**, press **`12345`** on the remote, turn **Developer Mode ON**, enter your computer's IP, and restart the TV.
-2. In **Tizen Studio** (with Samsung TV & Certificate extensions), connect to the TV and create a **Samsung TV Certificate Profile** that includes your TV's DUID.
-3. Unzip **`CloudPlay-Tizen.zip`**, import/package it as a signed `.wgt` (`tizen package -t wgt -s "YourProfileName"`), and install it onto your connected TV (`tizen install`).
+Samsung TVs only install a signed `.wgt` package (do **not** unzip `CloudPlay-Tizen.zip` on the TV).
+
+### Part A — On your Samsung TV
+1. Open **Apps** on the TV, press **`12345`** on the remote, and turn **Developer Mode ON**.
+2. Enter your **Mac/PC's local IP address**, then restart the TV.
+
+### Part B — On your Mac/PC (in Tizen Studio)
+1. Download and unzip **`CloudPlay-Tizen.zip`** on your **Mac/PC**.
+2. Open **Tizen Studio** (with Samsung TV & Certificate extensions) and connect to your TV's IP over Wi-Fi.
+3. Create a **Samsung TV Certificate Profile** using that TV's **DUID**.
+4. Import the unzipped folder into Tizen Studio to build and sign **one `.wgt` file** (`tizen package -t wgt -s "YourProfileName"`), then install it to the TV (`tizen install`).
 
 > **No-Install Option for Samsung TV**: Open **`https://cloudplay.toolnplay.com`** directly in the Samsung TV's built-in **Web Browser** and bookmark it.
